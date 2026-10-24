@@ -148,7 +148,7 @@ export default function AccountForm({ account, onSuccess, onCancel }) {
           <input
             id="accountName"
             type="text"
-            placeholder="e.g. Acme Corporation"
+            placeholder="e.g. Deepu Maddheshiya"
             autoComplete="organization"
             className={inputCls(!!errors.accountName)}
             {...register('accountName', accountValidationRules.accountName)}
@@ -160,7 +160,7 @@ export default function AccountForm({ account, onSuccess, onCancel }) {
           <input
             id="email"
             type="email"
-            placeholder="contact@example.com"
+            placeholder="deepu18@example.com"
             autoComplete="email"
             className={inputCls(!!errors.email)}
             {...register('email', accountValidationRules.email)}
@@ -172,7 +172,7 @@ export default function AccountForm({ account, onSuccess, onCancel }) {
           <input
             id="phone"
             type="tel"
-            placeholder="+1-555-000-0000"
+            placeholder="+91-720-803-0455"
             autoComplete="tel"
             className={inputCls(!!errors.phone)}
             {...register('phone', accountValidationRules.phone)}

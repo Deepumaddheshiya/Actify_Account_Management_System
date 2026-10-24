@@ -37,7 +37,7 @@ export const accountValidationRules = {
   phone: {
     required: 'Phone number is required.',
     pattern: {
-      // Accepts international formats: +1-555-000-0000, (555) 000-0000, 555.000.0000, etc.
+      // Accepts international formats: +91-720-8030-455, (555) 000-0000, 555.000.0000, etc.
       value: /^[+]?[\d\s\-(). ]{7,20}$/,
       message: 'Please enter a valid phone number (7–20 digits, may include +, -, spaces).',
     },
