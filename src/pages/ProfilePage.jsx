@@ -3,12 +3,14 @@ import PersonalTab from '../components/profile/PersonalTab';
 import EducationTab from '../components/profile/EducationTab';
 import ExperienceTab from '../components/profile/ExperienceTab';
 import OtherTab from '../components/profile/OtherTab';
+import HobbiesTab from '../components/profile/hobiesTab';
 
 const TABS = [
-  { id: 'personal',   label: 'Personal' },
-  { id: 'education',  label: 'Education' },
+  { id: 'personal', label: 'Personal' },
+  { id: 'education', label: 'Education' },
   { id: 'experience', label: 'Experience' },
-  { id: 'other',      label: 'Other' },
+  { id: 'other', label: 'Other' },
+  { id: 'hobbies', label: 'Hobbies' },
 ];
 
 export default function ProfilePage() {
@@ -65,6 +67,11 @@ export default function ProfilePage() {
       {activeTab === 'other' && (
         <div role="tabpanel" id="tabpanel-other" aria-labelledby="tab-other">
           <OtherTab />
+        </div>
+      )}
+      {activeTab === 'hobbies' && (
+        <div role="tabpanel" id="tabpanel-hobbies" aria-labelledby="tab-hobbies">
+          <HobbiesTab />
         </div>
       )}
     </div>
