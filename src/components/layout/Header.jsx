@@ -1,4 +1,4 @@
-import { Menu, Bell } from 'lucide-react';
+import { Menu, X, Bell } from 'lucide-react';
 import { useLocation, Link } from 'react-router-dom';
 import { useState } from 'react';
 
@@ -19,21 +19,32 @@ const pageTitles = {
   '/settings':       'Settings',
 };
 
-export default function Header({ onMenuClick }) {
+export default function Header({ isMenuOpen, onMenuClick, onMenuClose }) {
   const [showMenu, setShowMenu] = useState(false);
   const location = useLocation();
   const title = pageTitles[location.pathname] ?? 'Actify Business';
 
   return (
-    <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 sm:px-6 h-14 flex items-center gap-4 shadow-sm">
+    <header
+      className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 sm:px-6 h-14 flex items-center gap-4 shadow-sm lg:z-10"
+      onClickCapture={(event) => {
+        const menuButton = event.currentTarget.querySelector('#mobile-menu-button');
+        if (isMenuOpen && menuButton && !menuButton.contains(event.target)) {
+          onMenuClose();
+        }
+      }}
+    >
       {/* Mobile hamburger */}
       <button
+        type="button"
         onClick={onMenuClick}
-        className="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors"
-        aria-label="Open navigation menu"
+        className="relative z-50 pointer-events-auto touch-manipulation lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+        aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={isMenuOpen}
+        aria-controls="app-navigation"
         id="mobile-menu-button"
       >
-        <Menu size={20} />
+        {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       {/* Page title */}

@@ -114,26 +114,26 @@ export default function Sidebar({ isOpen, onClose }) {
   return (
     <>
       {/* Backdrop */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-20 bg-black/30 lg:hidden"
-          onClick={onClose}
-          aria-hidden="true"
-        />
-      )}
+      <div
+        className={`fixed inset-x-0 top-14 bottom-0 z-30 bg-black/30 transition-opacity duration-200 lg:hidden
+          ${isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
       <aside
         className={`
-          fixed top-0 left-0 z-30 h-full w-56 bg-white border-r border-gray-200
+          fixed top-14 left-0 z-50 h-[calc(100%-3.5rem)] w-56 bg-white border-r border-gray-200
           flex flex-col shadow-lg sidebar-transition
-          lg:relative lg:translate-x-0 lg:shadow-none lg:z-auto
-          ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+          lg:relative lg:top-0 lg:h-full lg:translate-x-0 lg:pointer-events-auto lg:shadow-none lg:z-auto
+          ${isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'}
         `}
+        id="app-navigation"
         aria-label="Main navigation"
       >
         {/* ── Brand ── */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 flex-shrink-0">
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" onClick={onClose} className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-md bg-blue-600 flex items-center justify-center">
               <Zap size={15} className="text-white" />
             </div>
@@ -155,7 +155,7 @@ export default function Sidebar({ isOpen, onClose }) {
         <nav className="flex-1 overflow-y-auto py-2 px-2 space-y-0.5" role="navigation">
 
           {/* Dashboard */}
-          <NavLink to="/" end className={({ isActive }) => leafCls(isActive)}>
+          <NavLink to="/" end onClick={onClose} className={({ isActive }) => leafCls(isActive)}>
             {({ isActive }) => (
               <>
                 <LayoutDashboard size={16} className={isActive ? 'text-white' : 'text-gray-500'} />
@@ -195,7 +195,7 @@ export default function Sidebar({ isOpen, onClose }) {
                 >
                   <div className="ml-5 mt-0.5 pl-2 border-l-2 border-gray-100 space-y-0.5 py-0.5">
                     {menu.children.map(({ to, label, icon: Sub }) => (
-                      <NavLink key={to} to={to} className={({ isActive }) => subCls(isActive)}>
+                      <NavLink key={to} to={to} onClick={onClose} className={({ isActive }) => subCls(isActive)}>
                         {({ isActive }) => (
                           <>
                             <Sub size={13} className={isActive ? 'text-white' : 'text-gray-400'} />
@@ -211,7 +211,7 @@ export default function Sidebar({ isOpen, onClose }) {
           })}
 
           {/* Feedback */}
-          <NavLink to="/feedback" className={({ isActive }) => leafCls(isActive)}>
+          <NavLink to="/feedback" onClick={onClose} className={({ isActive }) => leafCls(isActive)}>
             {({ isActive }) => (
               <>
                 <MessageSquare size={16} className={isActive ? 'text-white' : 'text-gray-500'} />
@@ -225,7 +225,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
           {/* Profile, Inbox, My Jobs, Test Results */}
           {bottomItems.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} className={({ isActive }) => leafCls(isActive)}>
+            <NavLink key={to} to={to} onClick={onClose} className={({ isActive }) => leafCls(isActive)}>
               {({ isActive }) => (
                 <>
                   <Icon size={16} className={isActive ? 'text-white' : 'text-gray-500'} />
